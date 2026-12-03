@@ -1,4 +1,4 @@
-# ByosoftBootPkg （Minimax M4编写）
+# byosoft炫酷启动画面（Minimax M4编写）
 
 [English](#english) | 简体中文
 
