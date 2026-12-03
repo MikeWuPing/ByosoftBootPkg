@@ -1,0 +1,50 @@
+## @file
+#  ByosoftLogoDxe - OVMF boot logo replaced by the BYOSOFT boot animation.
+#
+#  NOTE: keep this file pure ASCII - BaseTools reads meta files with the
+#  OS locale encoding (cp936 here), non-ASCII bytes can break the parser.
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ByosoftLogoDxe
+  FILE_GUID                      = 6B1E0C2A-9F4D-4C7B-8E31-2D5A7F0B9C64
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = ByosoftLogoDxeEntry
+
+[Sources]
+  ByosoftLogoDxe.c
+  BootAnim.c
+  Version.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  LvglPkg/LvglPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+  PrintLib
+  SerialPortLib
+  # Instances are mapped in the platform DSC (BaseTools does not accept
+  # explicit instance paths here): LvglLib, LvglUefiPort, CompilerIntrinsicsLib.
+  CompilerIntrinsicsLib
+  LvglLib
+  LvglUefiPort
+
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid   ## CONSUMES
+  gEdkiiPlatformLogoProtocolGuid   ## PRODUCES
+  gEfiHiiDatabaseProtocolGuid      ## CONSUMES
+  gEfiHiiImageExProtocolGuid       ## CONSUMES
+
+[Depex]
+  gEfiHiiDatabaseProtocolGuid AND gEfiHiiImageExProtocolGuid
+
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /utf-8 /wd4189 /wd4100 /wd4244 /wd4267 /wd4819 /WX-
